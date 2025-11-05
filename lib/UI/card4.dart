@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
-import '../viewmodel/settings_view_model.dart';
 import 'mytheme.dart';
 
 class Ecran4 extends StatefulWidget {

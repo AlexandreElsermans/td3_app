@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:td2_app/models/viewmodel.dart';
 import '../models/tasks.dart';
 import 'detail.dart';
 
 class Ecran1 extends StatelessWidget {
-  final List<Task> myTasks = Task.generateTask(6);
+  late List<Task> myTasks; //=Task.generateTask(50);
+  String tags = '';
 
   Ecran1({super.key});
 
   @override
   Widget build(BuildContext context) {
+    myTasks = context.watch<TaskViewModel>().liste;
     return ListView.builder(
       itemCount: myTasks.length,
       itemBuilder: (BuildContext context, int index) {
