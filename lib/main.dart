@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:td2_app/models/viewmodel.dart';
 import 'package:td2_app/viewmodel/settings_view_model.dart';
 import 'UI/mytheme.dart';
 import 'UI/home.dart';
@@ -9,20 +10,31 @@ import 'UI/home.dart';
 }
 
 class MyTD2App extends StatelessWidget {
+  const MyTD2App({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(    
-      create: (_){
-        SettingsViewModel settingsViewModel = SettingsViewModel();
-        // getSettings() est déjà appelé par le constructeur
-        return settingsViewModel;
-        },
-    // ignore: unused_label
-      child : Consumer<SettingsViewModel>(
-        builder: (context, SettingsViewModel notifier, child){
-          return MaterialApp(theme: notifier.isDark ? MyTheme.dark(): MyTheme.light(),
-              title: "TD2",
-              home: Home()
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_){
+            SettingsViewModel settingsViewModel = SettingsViewModel();
+            //getSettings() est déjà appelé dans le constructeur
+            return settingsViewModel;
+          }),
+          ChangeNotifierProvider(
+            create: (_){
+              TaskViewModel taskViewModel = TaskViewModel();
+              taskViewModel.generateTask();
+              return taskViewModel;
+          })
+      ],
+      child: Consumer(
+        builder: (context,SettingsViewModel notifier, child){
+          return MaterialApp(
+            theme: notifier.isDark ? MyTheme.dark():MyTheme.light(),
+            title: "TD2",
+            home: Home()
           );
         },
       ),
