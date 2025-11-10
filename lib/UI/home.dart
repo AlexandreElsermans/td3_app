@@ -30,9 +30,11 @@ class _HomeState extends State<Home> {
         ),
       ),
       body: pages[_selectedIndex],
+      floatingActionButton: _selectedIndex==()?FloatingActionButton(
+          onPressed: (){},
+          child: const Icon(Icons.add),):const SizedBox.shrink(),
       bottomNavigationBar: BottomNavigationBar(
         selectedItemColor: Theme.of(context).textSelectionTheme.selectionColor,
-        currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.article), label: 'Card1'),
