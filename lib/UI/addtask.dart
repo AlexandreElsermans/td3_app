@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:td2_app/models/tasks.dart';
+import 'package:td2_app/models/viewmodel.dart';
 
-class Addtask extends StatelessWidget{
-  const Addtask({super.key});
+class AddTask extends StatelessWidget{
+  const AddTask({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +18,10 @@ class Addtask extends StatelessWidget{
           foregroundColor: Colors.redAccent,
           backgroundColor: Colors.lightBlue,
         ),
-        onPressed: (){},
+        onPressed: (){
+          context.read<TaskViewModel>().addTask(Task.newTask());
+          Navigator.pop(context);
+        },
         child: const Text("Add Task"),
       ),));
   }

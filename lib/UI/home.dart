@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'addtask.dart';
 import 'card1.dart';
 import 'card2.dart';
 import 'card3.dart';
@@ -31,7 +32,11 @@ class _HomeState extends State<Home> {
       ),
       body: pages[_selectedIndex],
       floatingActionButton: _selectedIndex==()?FloatingActionButton(
-          onPressed: (){},
+          onPressed: (){
+            Navigator.push(context, MaterialPageRoute(
+              builder: (context) => AddTask(), 
+              ));
+          },
           child: const Icon(Icons.add),):const SizedBox.shrink(),
       bottomNavigationBar: BottomNavigationBar(
         selectedItemColor: Theme.of(context).textSelectionTheme.selectionColor,

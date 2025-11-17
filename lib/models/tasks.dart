@@ -19,6 +19,15 @@ class Task {
     required this.color,
   });
 
+  Task.newTask()
+      : id = DateTime.now().millisecondsSinceEpoch,
+        title = "Nouvelle tâche",
+        tags = [],
+        nbhours = 0,
+        difficulty = 1,
+        description = "",
+        color = Colors.lightBlueAccent;
+
   static List<Task> generateTask(int i) {
     List<Task> tasks = [];
     for (int n = 0; n < i; n++) {
